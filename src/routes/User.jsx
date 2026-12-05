@@ -1,7 +1,7 @@
-import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import { Home } from '../pages'
-import Public from '../layouts/Public'
+import React from "react";
+import { Route, Routes } from "react-router-dom";
+import { Home } from "../pages";
+import Public from "../layouts/Public";
 
 const User = () => {
     return (
@@ -9,9 +9,10 @@ const User = () => {
             <Route element={<Public />}>
                 <Route index element={<Home />} />
                 <Route path="/:username" element={<Home />} />
+                <Route path="/share/:username" element={<Home isShareView />} />
             </Route>
         </Routes>
-    )
-}
+    );
+};
 
-export default User
+export default User;

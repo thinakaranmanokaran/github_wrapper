@@ -2,7 +2,7 @@
     "name": "Github Wrapper",
     "short_name": "GitHub Wrapped",
     "description": "Your GitHub year wrapped — commits, repos, stars, languages & achievements.",
-    "start_url": "/github_wrapper/",
+    "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#000000",

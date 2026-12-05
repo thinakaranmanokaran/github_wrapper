@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
+    "test": "node --test src/utils/stats.test.js",
     "predeploy": "npm run build",
     "deploy": "npm run build && gh-pages -d dist",
     "lint": "eslint .",

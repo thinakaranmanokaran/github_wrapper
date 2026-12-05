@@ -1,30 +1,54 @@
-import React from 'react';
-import images from '../../assets/images';
-import { Link } from 'react-router-dom';
+import React from "react";
+import images from "../../assets/images";
+import { Link } from "react-router-dom";
 
 const Header = () => {
-
-    //Reload function
-    const Reload = () => {
-        window.location.href = "/";
-    };
-
     return (
-        <div className=" p-2 md:px-4 md:py-4">
-            <div className='flex justify-between items-center'>
-                <Link to="/" onClick={Reload} className="flex items-center gap-1">
-                    <img src={images.LightLogo} className='w-12 md:w-16' alt="Logo" />
-                    <h1 className="text-2xl md:text-4xl font-clash tracking-tight">Github Wrapper</h1>
+        <header className="p-2 sm:px-4 sm:py-4">
+            <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-1">
+                <Link to="/" className="flex items-center gap-2">
+                    <img
+                        src={images.LightLogo}
+                        width="48"
+                        height="48"
+                        className="w-10 h-10 md:w-14 md:h-14 dark:hidden"
+                        alt="GitHub Wrapper logo"
+                    />
+                    <img
+                        src={images.DarkLogo}
+                        width="48"
+                        height="48"
+                        className="w-10 h-10 md:w-14 md:h-14 hidden dark:block"
+                        alt="GitHub Wrapper logo"
+                    />
+                    <span className="text-lg sm:text-2xl md:text-4xl font-clash tracking-tight font-medium whitespace-nowrap">
+                        Github Wrapper
+                    </span>
                 </Link>
-                <div className="hidden md:flex items-center gap-4 font-general text-lg pr-4">
-                    <a href="https://github.com/thinakaranmanokaran/github_wrapper" target="_blank" rel="noopener noreferrer" className="">Github</a>
-                    {/* <a href="https://thinakaran.dev/" target="_blank" rel="noopener noreferrer" className="">Developer</a> */}
-                    <Link to="/thinakaranmanokaran" className="">Developer's Stats</Link>
-                </div>
+                <nav
+                    aria-label="Primary navigation"
+                    className="flex items-center gap-3 sm:gap-5 font-general text-sm sm:text-lg pr-1 sm:pr-4 text-neutral-700 dark:text-neutral-200"
+                >
+                    <a
+                        href="https://github.com/thinakaranmanokaran/github_wrapper"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-black dark:hover:text-white hover:underline underline-offset-4 transition-colors"
+                    >
+                        GitHub
+                    </a>
+                    <Link
+                        to="/thinakaranmanokaran"
+                        className="hover:text-black dark:hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+                    >
+                        <span className="sm:hidden">Stats</span>
+                        <span className="hidden sm:inline">Developer&apos;s Stats</span>
+                    </Link>
+                </nav>
             </div>
-            <div className="h-[1px] w-4/5 mx-auto bg-black/30 dark:bg-white/30 mt-2 md:mt-4"></div>
-        </div>
-    )
-}
+            <div className="h-[1px] w-4/5 mx-auto bg-black/30 dark:bg-white/30 mt-2 md:mt-4" />
+        </header>
+    );
+};
 
 export default Header;

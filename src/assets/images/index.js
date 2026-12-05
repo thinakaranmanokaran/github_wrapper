@@ -1,7 +1,7 @@
-import DarkLogo from './global/favicon-dark.png'
-import LightLogo from './global/favicon-light.png'
+import DarkLogo from './global/favicon-dark-128.png';
+import LightLogo from './global/favicon-light-128.png';
 
-import BigLogo from './global/favicon-full.png'
+import BigLogo from './global/favicon-full-192.png';
 
 import Trophy from './icons/trophy.png';
 import Commits from './icons/projects.png';
@@ -15,11 +15,11 @@ export default {
     LightLogo,
 
     BigLogo,
-    
+
     Trophy,
     Commits,
     TopRepo,
     Languages,
     Star,
     Month,
-}
+};

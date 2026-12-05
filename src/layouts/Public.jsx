@@ -4,7 +4,7 @@ import Footer from '../components/public/Footer';
 
 const Public = () => {
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col overflow-x-clip">
             <Header />
 
             {/* Page Content */}

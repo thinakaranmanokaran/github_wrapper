@@ -8,6 +8,7 @@
     src: url("assets/fonts/clash/ClashGrotesk-Extralight.otf") format("opentype");
     font-weight: 200;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -15,6 +16,7 @@
     src: url("assets/fonts/clash/ClashGrotesk-Light.otf") format("opentype");
     font-weight: 300;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -22,6 +24,7 @@
     src: url("assets/fonts/clash/ClashGrotesk-Regular.otf") format("opentype");
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -29,6 +32,7 @@
     src: url("assets/fonts/clash/ClashGrotesk-Medium.otf") format("opentype");
     font-weight: 500;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -36,6 +40,7 @@
     src: url("assets/fonts/clash/ClashGrotesk-Semibold.otf") format("opentype");
     font-weight: 600;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -43,6 +48,18 @@
     src: url("assets/fonts/clash/ClashGrotesk-Bold.otf") format("opentype");
     font-weight: 700;
     font-style: normal;
+    font-display: swap;
+}
+
+/* =========================
+   Nunito Black (balloon year)
+   ========================= */
+@font-face {
+    font-family: "Nunito";
+    src: url("assets/fonts/nunito/Nunito-Black.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
 }
 
 /* =========================
@@ -55,6 +72,7 @@
     src: url("assets/fonts/general/GeneralSans-Extralight.otf") format("opentype");
     font-weight: 200;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -62,6 +80,7 @@
     src: url("assets/fonts/general/GeneralSans-ExtralightItalic.otf") format("opentype");
     font-weight: 200;
     font-style: italic;
+    font-display: swap;
 }
 
 /* Light */
@@ -70,6 +89,7 @@
     src: url("assets/fonts/general/GeneralSans-Light.otf") format("opentype");
     font-weight: 300;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -77,6 +97,7 @@
     src: url("assets/fonts/general/GeneralSans-LightItalic.otf") format("opentype");
     font-weight: 300;
     font-style: italic;
+    font-display: swap;
 }
 
 /* Regular */
@@ -85,6 +106,7 @@
     src: url("assets/fonts/general/GeneralSans-Regular.otf") format("opentype");
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -92,6 +114,7 @@
     src: url("assets/fonts/general/GeneralSans-Italic.otf") format("opentype");
     font-weight: 400;
     font-style: italic;
+    font-display: swap;
 }
 
 /* Medium */
@@ -100,6 +123,7 @@
     src: url("assets/fonts/general/GeneralSans-Medium.otf") format("opentype");
     font-weight: 500;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -107,6 +131,7 @@
     src: url("assets/fonts/general/GeneralSans-MediumItalic.otf") format("opentype");
     font-weight: 500;
     font-style: italic;
+    font-display: swap;
 }
 
 /* Semibold */
@@ -115,6 +140,7 @@
     src: url("assets/fonts/general/GeneralSans-Semibold.otf") format("opentype");
     font-weight: 600;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -122,6 +148,7 @@
     src: url("assets/fonts/general/GeneralSans-SemiboldItalic.otf") format("opentype");
     font-weight: 600;
     font-style: italic;
+    font-display: swap;
 }
 
 /* Bold */
@@ -130,6 +157,7 @@
     src: url("assets/fonts/general/GeneralSans-Bold.otf") format("opentype");
     font-weight: 700;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -137,6 +165,7 @@
     src: url("assets/fonts/general/GeneralSans-BoldItalic.otf") format("opentype");
     font-weight: 700;
     font-style: italic;
+    font-display: swap;
 }
 
 /* =========================
@@ -146,10 +175,20 @@
     --font-clash: "Clash", sans-serif;
     --font-general: "GeneralSans", sans-serif;
 
+    --container-card-sm: 33rem;
+    --container-card-md: 40rem;
+    --container-card-lg: 56rem;
+
     --color-light: #DDDDDD;
 
     --animate-skull: skull 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     --animate-skullslide: skullslide 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+    body {
+        @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased;
+    }
 }
 
 @keyframes skull {
@@ -162,11 +201,11 @@
 }
 
 @keyframes skullslide {
-    from{
+    from {
         transform: translateX(-100%);
     }
-    
-    to{
+
+    to {
         transform: translateX(450%);
     }
 }

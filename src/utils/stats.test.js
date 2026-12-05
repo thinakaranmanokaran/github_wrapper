@@ -6,6 +6,14 @@ import {
     calculateAchievements,
     isInYear,
 } from "./stats.js";
+import { getWrappedYear } from "./year.js";
+
+test("wrapped year stays on the previous year through January", () => {
+    assert.equal(getWrappedYear(new Date(2027, 0, 1, 0, 0, 0)), 2026);
+    assert.equal(getWrappedYear(new Date(2027, 0, 31, 23, 59, 59)), 2026);
+    assert.equal(getWrappedYear(new Date(2027, 1, 1, 0, 0, 0)), 2027);
+    assert.equal(getWrappedYear(new Date(2026, 11, 31, 23, 59, 59)), 2026);
+});
 
 test("isInYear checks UTC calendar year safely", () => {
     assert.equal(isInYear("2026-01-01T00:00:00Z", 2026), true);

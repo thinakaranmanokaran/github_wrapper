@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getWrappedYear } from "../../utils/year";
 
 const CELL = 256;
 const DEPTH = 30;
@@ -221,7 +222,7 @@ function rgb(hex) {
     return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
 }
 
-const YearBalloons = ({ year = new Date().getFullYear(), className = "" }) => {
+const YearBalloons = ({ year = getWrappedYear(), className = "" }) => {
     const stage = useRef(null);
     const canvas = useRef(null);
     const pointer = useRef({ x: -999, y: -999, vx: 0, vy: 0, at: -1e6 });
@@ -399,9 +400,13 @@ const YearBalloons = ({ year = new Date().getFullYear(), className = "" }) => {
                 gl.uniform2f(uni.res, cv.width, cv.height);
                 gl.uniform2f(uni.lamp, lamp.x, lamp.y);
                 const pumpAge = (performance.now() - pumpAt.current) / 1000;
+                // Smooth tap pulse: starts at zero, swells gently, then settles
+                // back without the abrupt zoom/jump of the old cosine bounce.
                 const pump =
-                    pumpAge < 2
-                        ? 0.07 * Math.exp(-pumpAge * 3.4) * Math.cos(pumpAge * 9)
+                    pumpAge < 1.4
+                        ? 0.12 *
+                          (1 - Math.exp(-pumpAge * 10)) *
+                          Math.exp(-pumpAge * 3.2)
                         : 0;
                 bodies.forEach((b, i) => {
                     const s = b.size * ratio;

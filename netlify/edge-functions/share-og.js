@@ -1,3 +1,5 @@
+import { getWrappedYear } from "../../src/utils/year.js";
+
 const GITHUB_API = "https://api.github.com";
 const USERNAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
 const USER_CACHE_TTL_MS = 10 * 60 * 1000;
@@ -201,7 +203,7 @@ export default async (request, context) => {
     if (!user || !user.login) return response;
 
     const html = await response.text();
-    const year = new Date().getFullYear();
+    const year = getWrappedYear();
     const transformed = injectHead(
         html,
         buildHead({ user, origin: url.origin, year })

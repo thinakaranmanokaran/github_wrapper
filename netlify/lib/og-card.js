@@ -1,5 +1,6 @@
 import { MONTH_LABELS } from "../../src/utils/stats.js";
 import { LANGUAGE_COLORS } from "../../src/utils/themes.js";
+import { getWrappedYear } from "../../src/utils/year.js";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -743,7 +744,7 @@ export function buildCard({
     avatarDataUrl,
     assets,
 }) {
-    const year = stats.year || new Date().getFullYear();
+    const year = stats.year || getWrappedYear();
     const topLanguage = stats.topLanguages[0]?.[0] || "N/A";
     const consistency =
         stats.totalCommits > 0 && stats.mostActiveMonth !== null

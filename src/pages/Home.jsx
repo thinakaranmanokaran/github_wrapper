@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { CardSkeleton, HomeTop, ProfileCard } from "../components";
+import {
+    useNavigate,
+    useOutletContext,
+    useParams,
+    useSearchParams,
+} from "react-router-dom";
+import { CardSkeleton, HomeTop, ProfileCard, ShareHero } from "../components";
 import {
     fetchUserWrapped,
     formatGitHubError,
@@ -8,12 +13,23 @@ import {
     searchGitHubUsers,
 } from "../services/github";
 import { calculateAchievements } from "../utils/stats";
+import {
+    THEME_QUERY_KEY,
+    getPreferredThemeId,
+    getThemeIdFromValue,
+} from "../utils/themes";
+import { getWrappedYear } from "../utils/year";
 
-const CURRENT_YEAR = new Date().getFullYear();
+const WRAPPED_YEAR = getWrappedYear();
 
 const Home = ({ isShareView = false }) => {
     const navigate = useNavigate();
     const { username } = useParams();
+    const { openHeaderMenu } = useOutletContext() || {};
+    const [searchParams, setSearchParams] = useSearchParams();
+    const themeFromUrl = getThemeIdFromValue(
+        searchParams.get(THEME_QUERY_KEY)
+    );
 
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
@@ -23,7 +39,9 @@ const Home = ({ isShareView = false }) => {
     const [profileLoading, setProfileLoading] = useState(() => Boolean(username));
     const [stats, setStats] = useState(null);
     const [achievements, setAchievements] = useState([]);
-    const [selectedThemeId, setSelectedThemeId] = useState("classic");
+    const [selectedThemeId, setSelectedThemeId] = useState(
+        () => themeFromUrl || getPreferredThemeId()
+    );
     const [bgChange, setBgChange] = useState(false);
     const [shareMenu, setShareMenu] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -80,6 +98,26 @@ const Home = ({ isShareView = false }) => {
             profileAbortRef.current?.abort();
         };
     }, []);
+
+    // ?theme= wins; otherwise follow the viewer's browser colour scheme.
+    useEffect(() => {
+        if (themeFromUrl) {
+            setSelectedThemeId(themeFromUrl);
+            return undefined;
+        }
+
+        setSelectedThemeId(getPreferredThemeId());
+
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+            return undefined;
+        }
+
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const handleSchemeChange = () => setSelectedThemeId(getPreferredThemeId());
+        media.addEventListener("change", handleSchemeChange);
+
+        return () => media.removeEventListener("change", handleSchemeChange);
+    }, [themeFromUrl]);
 
     const loadUserProfile = useCallback(async (targetUsername) => {
         profileAbortRef.current?.abort();
@@ -152,8 +190,31 @@ const Home = ({ isShareView = false }) => {
             return;
         }
 
-        navigate(`/${encodeURIComponent(clean)}`);
+        const themeSearch = themeFromUrl
+            ? `?${new URLSearchParams({
+                  [THEME_QUERY_KEY]: themeFromUrl,
+              }).toString()}`
+            : "";
+        navigate(`/${encodeURIComponent(clean)}${themeSearch}`);
     };
+
+    const handleSelectTheme = useCallback(
+        (themeId) => {
+            const nextThemeId = getThemeIdFromValue(themeId);
+            if (!nextThemeId) return;
+
+            setSelectedThemeId(nextThemeId);
+            setSearchParams(
+                (prev) => {
+                    const next = new URLSearchParams(prev);
+                    next.set(THEME_QUERY_KEY, nextThemeId);
+                    return next;
+                },
+                { replace: true }
+            );
+        },
+        [setSearchParams]
+    );
 
     const closeShareMenu = () => {
         setBgChange(false);
@@ -165,8 +226,20 @@ const Home = ({ isShareView = false }) => {
         setShareMenu((prev) => !prev);
     };
 
-    const getShareUrl = (currUsername) =>
-        `${window.location.origin}/share/${encodeURIComponent(currUsername)}`;
+    const getShareUrl = (currUsername) => {
+        const url = new URL(
+            `/share/${encodeURIComponent(currUsername)}`,
+            window.location.origin
+        );
+
+        // Only pin a theme when the sharer explicitly picked one; otherwise the
+        // viewer's browser preference decides how the card looks.
+        if (themeFromUrl) {
+            url.searchParams.set(THEME_QUERY_KEY, selectedThemeId);
+        }
+
+        return url.toString();
+    };
 
     const handleDownload = () => {
         if (!userData || !stats) return;
@@ -201,7 +274,7 @@ const Home = ({ isShareView = false }) => {
                 if (cancelled) return;
 
                 const link = document.createElement("a");
-                link.download = `${userData.login}-${CURRENT_YEAR}-github-wrapped.png`;
+                link.download = `${userData.login}-${WRAPPED_YEAR}-github-wrapped.png`;
                 link.href = dataUrl;
                 link.click();
             } catch (err) {
@@ -236,8 +309,8 @@ const Home = ({ isShareView = false }) => {
         if (navigator.share) {
             try {
                 await navigator.share({
-                    title: `GitHub Wrapped ${CURRENT_YEAR}`,
-                    text: `Check out ${userData.login}'s ${CURRENT_YEAR} GitHub Wrapped!`,
+                    title: `GitHub Wrapped ${WRAPPED_YEAR}`,
+                    text: `Check out ${userData.login}'s ${WRAPPED_YEAR} GitHub Wrapped!`,
                     url,
                 });
                 closeShareMenu();
@@ -251,15 +324,23 @@ const Home = ({ isShareView = false }) => {
 
     return (
         <div className="py-6">
-            <HomeTop
-                handleClear={handleClear}
-                query={query}
-                setQuery={setQuery}
-                results={results}
-                loading={loading}
-                handleSelectUser={handleSelectUser}
-                error={error}
-            />
+            {isShareView ? (
+                <ShareHero
+                    year={WRAPPED_YEAR}
+                    onOpenMenu={openHeaderMenu}
+                />
+            ) : (
+                <HomeTop
+                    year={WRAPPED_YEAR}
+                    handleClear={handleClear}
+                    query={query}
+                    setQuery={setQuery}
+                    results={results}
+                    loading={loading}
+                    handleSelectUser={handleSelectUser}
+                    error={error}
+                />
+            )}
 
             <div className="flex justify-center mt-6 px-3 sm:px-6">
                 {profileLoading ? (
@@ -272,9 +353,9 @@ const Home = ({ isShareView = false }) => {
                             userData={userData}
                             stats={stats}
                             achievements={achievements}
-                            year={CURRENT_YEAR}
+                            year={WRAPPED_YEAR}
                             selectedThemeId={selectedThemeId}
-                            onSelectTheme={setSelectedThemeId}
+                            onSelectTheme={handleSelectTheme}
                             isShareView={isShareView}
                             copied={copied}
                             shareMenu={shareMenu}
@@ -308,10 +389,9 @@ const Home = ({ isShareView = false }) => {
                         userData={userData}
                         stats={stats}
                         achievements={achievements}
-                        year={CURRENT_YEAR}
+                        year={WRAPPED_YEAR}
                         selectedThemeId={selectedThemeId}
                         onSelectTheme={() => {}}
-                        isShareView
                         isCapture
                     />
                 </div>

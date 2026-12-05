@@ -2,6 +2,7 @@ import satori from "satori";
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
 import { fetchWrappedData } from "../lib/github-wrapped.js";
 import { buildCard } from "../lib/og-card.js";
+import { getWrappedYear } from "../../src/utils/year.js";
 
 const GITHUB_OG = "https://opengraph.githubassets.com/1";
 const USERNAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
@@ -223,14 +224,13 @@ export const handler = async (event) => {
 
     if (!USERNAME_RE.test(username)) return redirectToDefault();
 
-    const cacheKey = username.toLowerCase();
+    const origin = getOrigin(event);
+    const year = getWrappedYear();
+    const cacheKey = `${username.toLowerCase()}:${year}`;
     const cached = imageCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) {
         return pngResponse(cached.body, "wrapped-cache");
     }
-
-    const origin = getOrigin(event);
-    const year = new Date().getFullYear();
 
     try {
         const [wrapped, avatarDataUrl, assets] = await Promise.all([

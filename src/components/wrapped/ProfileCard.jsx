@@ -91,7 +91,7 @@ const ProfileCard = ({
             } rounded-3xl text-center flex flex-col font-general border-2 shadow-lg transition-colors duration-300 ${theme.container}`}
         >
             <div className="flex flex-wrap items-center justify-between gap-2 @card-sm:gap-3 mb-4 pb-3 border-b border-neutral-400/25">
-                {!isCapture && (
+                {!isCapture && !isShareView && (
                     <ThemeSelector
                         selectedThemeId={selectedThemeId}
                         onSelectTheme={onSelectTheme}
@@ -108,6 +108,7 @@ const ProfileCard = ({
                 userData={userData}
                 theme={theme}
                 isShareView={isShareView}
+                isCapture={isCapture}
                 copied={copied}
                 shareMenu={shareMenu}
                 bgChange={bgChange}

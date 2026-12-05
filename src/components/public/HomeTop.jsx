@@ -9,6 +9,7 @@ import YearBalloons from "./YearBalloons";
 const PINNED_USERNAME = "thinakaranmanokaran";
 
 const HomeTop = ({
+    year,
     query,
     setQuery,
     handleClear,
@@ -76,14 +77,17 @@ const HomeTop = ({
     return (
         <div className="flex justify-center items-center px-4">
             <div className="text-center relative w-full max-w-2xl">
-                <YearBalloons className="mx-auto -mt-3 mb-1 h-32 w-full sm:-mt-4 sm:h-40 md:h-48" />
+                <YearBalloons
+                    year={year}
+                    className="mx-auto -mt-3 mb-1 h-32 w-full sm:-mt-4 sm:h-40 md:h-48"
+                />
                 <h1 className="text-4xl md:text-6xl font-clash font-semibold tracking-tight">
                     Just wrap your <br /> Github profile
                 </h1>
 
                 <p className="text-sm mt-2 md:mt-4 md:text-base font-general text-neutral-700 dark:text-neutral-300">
                     Insert your GitHub username and know your stats and achievements of
-                    the current year
+                    the wrapped year
                 </p>
 
                 <form

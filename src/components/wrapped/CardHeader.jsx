@@ -9,6 +9,7 @@ const CardHeader = ({
     userData,
     theme,
     isShareView,
+    isCapture,
     copied,
     shareMenu,
     bgChange,
@@ -79,7 +80,7 @@ const CardHeader = ({
                     </div>
                 </div>
 
-                {!isShareView && (
+                {!isShareView && !isCapture && (
                     <ShareControls
                         username={userData.login}
                         copied={copied}

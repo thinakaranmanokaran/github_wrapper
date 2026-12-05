@@ -2,6 +2,7 @@ import {
     aggregateWrappedStats,
     calculateAchievements,
 } from "../../src/utils/stats.js";
+import { getWrappedYear } from "../../src/utils/year.js";
 
 const GITHUB_API = "https://api.github.com";
 
@@ -85,7 +86,7 @@ export function hasGitHubToken() {
     return Boolean(getToken());
 }
 
-export async function fetchWrappedData(username, year) {
+export async function fetchWrappedData(username, year = getWrappedYear()) {
     const token = getToken();
     if (!token) {
         const error = new Error("No GitHub token configured for wrapped stats");

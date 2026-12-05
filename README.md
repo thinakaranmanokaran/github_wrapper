@@ -18,7 +18,7 @@ GitHub Wrapper is a web application that generates a **GitHub Wrapped-style summ
 ## ✨ Features
 
 * 🔍 Search any GitHub username
-* 📊 Year-wise GitHub stats (current year)
+* 📊 Year-wise GitHub stats (wrapped year rolls over on February 1)
 * 📦 Active repositories count
 * 🧠 Total commits
 * ⭐ Stars gained
@@ -28,7 +28,9 @@ GitHub Wrapper is a web application that generates a **GitHub Wrapped-style summ
 * 🎖️ Dynamic achievement badges
 * 🖼️ Downloadable share card (PNG)
 * 🔗 Share profile via link
-* 🌗 Light & Dark mode favicons
+* 🎨 Profile owners can switch card themes; share links keep the chosen `?theme=`
+* 🌗 Shared cards are read-only and fall back to the viewer's light/dark preference when no theme is set
+* 🌓 Light & Dark mode favicons
 * ⚡ Fast & responsive UI
 
 ---
@@ -124,10 +126,12 @@ A classic token with no extra scopes is enough for public profile data. Without 
 
 ## 🧮 Stats Calculation Logic
 
+> The wrapped year rolls over on **February 1**. During January, the app keeps showing the previous year's complete January–December stats, so visitors can still generate their just-finished year's Wrapped.
+
 GitHub Wrapper calculates:
 
-* Commits from **Jan 1 → Current Date**
-* Stars gained on repos created this year
+* Commits from **Jan 1 → Current Date** in the active wrapped year
+* Stars gained on repos created in the active wrapped year
 * Active repos based on commit activity
 * Top languages via repository language bytes
 * Consistency via monthly commit distribution

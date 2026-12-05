@@ -25,7 +25,7 @@ const ThemeSelector = ({ selectedThemeId, onSelectTheme }) => {
                                 aria-pressed={active}
                                 className={`w-5 h-5 @card-sm:w-6 @card-sm:h-6 rounded-full border-2 cursor-pointer transition-transform ${item.swatch} ${
                                     active
-                                        ? "scale-115 ring-2 ring-offset-2 ring-neutral-900 dark:ring-white"
+                                        ? `scale-115 ring-2 ring-offset-2 ${item.swatchRing}`
                                         : "opacity-80 hover:opacity-100 hover:scale-105"
                                 }`}
                             />

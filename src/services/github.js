@@ -1,5 +1,6 @@
 import axios from "axios";
 import { aggregateWrappedStats } from "../utils/stats";
+import { getWrappedYear } from "../utils/year";
 
 const API_BASE = import.meta.env.VITE_GITHUB_API || "https://api.github.com";
 const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
@@ -400,13 +401,13 @@ async function fetchWrappedRest(username, year, signal) {
 }
 
 /**
- * Fetches full GitHub Wrapped payload for the current year using:
+ * Fetches the full GitHub Wrapped payload for the active wrapped year using:
  * 1) Memory/session cache
  * 2) Single-request GraphQL fast-path (when token is present)
  * 3) Pruned & batched REST fallback
  */
 export async function fetchUserWrapped(username, { signal } = {}) {
-    const year = new Date().getFullYear();
+    const year = getWrappedYear();
     const cleanName = username.trim();
     const cacheKey = `${cleanName.toLowerCase()}:${year}`;
 

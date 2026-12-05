@@ -7,6 +7,7 @@ export const CARD_THEMES = {
         id: "classic",
         label: "Classic",
         swatch: "bg-neutral-300 border-neutral-500",
+        swatchRing: "ring-neutral-900 ring-offset-neutral-200",
         container:
             "border-neutral-300 bg-gradient-to-b from-neutral-200 to-white text-neutral-900",
         tile: "border-neutral-300 bg-white/40",
@@ -27,6 +28,7 @@ export const CARD_THEMES = {
         id: "midnight",
         label: "Midnight",
         swatch: "bg-neutral-900 border-neutral-600",
+        swatchRing: "ring-white ring-offset-neutral-900",
         container:
             "border-neutral-700 bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-100",
         tile: "border-neutral-700 bg-neutral-800/60",
@@ -47,6 +49,7 @@ export const CARD_THEMES = {
         id: "sunset",
         label: "Sunset",
         swatch: "bg-amber-200 border-orange-400",
+        swatchRing: "ring-neutral-900 ring-offset-orange-100",
         container:
             "border-orange-200 bg-gradient-to-b from-orange-100 via-amber-50 to-white text-neutral-900",
         tile: "border-orange-200/90 bg-white/55",
@@ -67,6 +70,7 @@ export const CARD_THEMES = {
         id: "emerald",
         label: "Emerald",
         swatch: "bg-emerald-200 border-emerald-500",
+        swatchRing: "ring-neutral-900 ring-offset-emerald-100",
         container:
             "border-emerald-200 bg-gradient-to-b from-emerald-100 via-teal-50 to-white text-neutral-900",
         tile: "border-emerald-200/90 bg-white/55",
@@ -86,6 +90,31 @@ export const CARD_THEMES = {
 };
 
 export const THEME_LIST = Object.values(CARD_THEMES);
+
+export const THEME_QUERY_KEY = "theme";
+
+/** Theme used when the viewer has no explicit preference in the URL. */
+export const DEFAULT_THEME_BY_SCHEME = {
+    light: "classic",
+    dark: "midnight",
+};
+
+export const getThemeIdFromValue = (value) => {
+    if (value === null || value === undefined) return null;
+
+    const id = String(value).trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(CARD_THEMES, id) ? id : null;
+};
+
+export const getPreferredThemeId = () => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+        return DEFAULT_THEME_BY_SCHEME.light;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? DEFAULT_THEME_BY_SCHEME.dark
+        : DEFAULT_THEME_BY_SCHEME.light;
+};
 
 export const LANGUAGE_COLORS = [
     "#171717",

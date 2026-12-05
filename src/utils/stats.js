@@ -1,3 +1,5 @@
+import { getWrappedYear } from "./year.js";
+
 export const MONTH_LABELS = [
     "Jan",
     "Feb",
@@ -16,7 +18,7 @@ export const MONTH_LABELS = [
 /**
  * Returns whether an ISO date string falls within the target calendar year.
  */
-export function isInYear(dateStr, year = new Date().getFullYear()) {
+export function isInYear(dateStr, year = getWrappedYear()) {
     if (!dateStr) return false;
     return new Date(dateStr).getUTCFullYear() === year;
 }
@@ -51,7 +53,7 @@ export function aggregateWrappedStats({
     prsMerged = 0,
     issuesOpened = 0,
     issuesClosed = 0,
-    year = new Date().getFullYear(),
+    year = getWrappedYear(),
     totalCommitsOverride = null,
 }) {
     const normalizedMonthly = Array.from(

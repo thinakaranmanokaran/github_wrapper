@@ -104,6 +104,24 @@ Open `http://localhost:5173`
 
 ---
 
+## 🔗 Dynamic Share Previews
+
+Opening the site root (`/`) shows the default `public/preview.png` preview. Every shared profile link (`/share/:username`) is upgraded at request time so social apps show that person's profile instead.
+
+* `netlify/edge-functions/share-og.js` injects the user's name, handle, followers, avatar and a dynamic image URL into the page `<head>` before the HTML is served. Social crawlers (WhatsApp, X, LinkedIn, Discord, Slack, Telegram, etc.) do not run JavaScript, so this has to happen on the server.
+* `netlify/functions/og-image.js` renders a branded **1200×630** PNG on demand (avatar, name, followers, public repos and top language). Results are cached in memory and on Netlify's CDN.
+* If GitHub's API is unavailable, the image endpoint falls back to GitHub's own profile card and the HTML falls back to the default preview.
+
+For reliable previews, set a server-side token in Netlify (**Site configuration → Environment variables**):
+
+```env
+GITHUB_TOKEN=your_personal_access_token
+```
+
+Without it, anonymous GitHub API limits (60 requests/hour) can cause some shared links to fall back to the default card.
+
+---
+
 ## 🧮 Stats Calculation Logic
 
 GitHub Wrapper calculates:

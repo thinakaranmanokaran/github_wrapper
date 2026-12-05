@@ -31,7 +31,7 @@ export default [
     },
   },
   {
-    files: ['netlify/functions/**/*.js'],
+    files: ['netlify/{functions,lib}/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

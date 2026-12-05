@@ -46,7 +46,7 @@ GitHub Wrapper is a web application that generates a **GitHub Wrapped-style summ
 * **Icons:** React Icons
 * **Image Export:** html-to-image
 * **API:** GitHub REST API v3
-* **Hosting:** GitHub Pages
+* **Hosting:** Netlify (Edge Functions + Functions for dynamic link previews)
 
 ---
 
@@ -108,17 +108,17 @@ Open `http://localhost:5173`
 
 Opening the site root (`/`) shows the default `public/preview.png` preview. Every shared profile link (`/share/:username`) is upgraded at request time so social apps show that person's profile instead.
 
-* `netlify/edge-functions/share-og.js` injects the user's name, handle, followers, avatar and a dynamic image URL into the page `<head>` before the HTML is served. Social crawlers (WhatsApp, X, LinkedIn, Discord, Slack, Telegram, etc.) do not run JavaScript, so this has to happen on the server.
-* `netlify/functions/og-image.js` renders a branded **1200×630** PNG on demand (avatar, name, followers, public repos and top language). Results are cached in memory and on Netlify's CDN.
-* If GitHub's API is unavailable, the image endpoint falls back to GitHub's own profile card and the HTML falls back to the default preview.
+* `netlify/edge-functions/share-og.js` injects the user's name, handle, followers and a dynamic image URL into the page `<head>` before the HTML is served. Social crawlers (WhatsApp, X, LinkedIn, Discord, Slack, Telegram, etc.) do not run JavaScript, so this has to happen on the server.
+* `netlify/functions/og-image.js` renders a **1200×630** version of the real wrapped card on demand — same classic theme, header, six stat tiles, monthly activity, language breakdown and badges as the app. Results are cached in memory and on Netlify's CDN.
+* If generation fails, the image endpoint falls back to GitHub's own profile card and the HTML falls back to the default preview.
 
-For reliable previews, set a server-side token in Netlify (**Site configuration → Environment variables**):
+A GitHub token is **required** for the branded card image: it uses the same GraphQL query as the app to compute commits, stars, active repos, languages and achievements. Set it server-side in Netlify (**Site configuration → Environment variables**):
 
 ```env
 GITHUB_TOKEN=your_personal_access_token
 ```
 
-Without it, anonymous GitHub API limits (60 requests/hour) can cause some shared links to fall back to the default card.
+A classic token with no extra scopes is enough for public profile data. Without it, the HTML meta tags still work, but the image falls back to GitHub's generic profile card.
 
 ---
 
